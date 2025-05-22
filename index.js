@@ -26,11 +26,18 @@ async function run() {
     //
     app.get('/roommates', async (req,res)=>{
       const email = req.query.email
-       if (!email) return res.send([]);
-      const result = await roommateCollection.find({ email }).toArray();
+      
+      let result;
+      if (email) {
+      result = await roommateCollection.find({ email }).toArray();
+      } else {
+     result = await roommateCollection.find().toArray();
+     }
+
       res.send(result);
     })
     //
+   
     app.get('/roommates/:id', async (req, res) => {
      const id = req.params.id;
      const query = { _id: new ObjectId(id) };
