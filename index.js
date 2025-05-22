@@ -23,7 +23,13 @@ async function run() {
     // Connect the client to the server	(optional starting in v4.7)
     await client.connect();
     const roommateCollection = client.db("roommateFinderDB").collection("roommateListings")
-
+    //
+    app.get('/roommates', async (req,res)=>{
+      const email = req.query.email
+       if (!email) return res.send([]);
+      const result = await roommateCollection.find({ email }).toArray();
+      res.send(result);
+    })
     app.post('/roommates',async (req,res)=>{
       const newRoommateData = req.body
       const result = await roommateCollection.insertOne(newRoommateData)
