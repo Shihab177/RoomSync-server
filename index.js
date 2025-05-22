@@ -2,7 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const app = express()
 require('dotenv').config()
-const { MongoClient, ServerApiVersion } = require('mongodb');
+const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 const port = process.env.PORT || 7000
 //mid
 app.use(cors())
@@ -30,10 +30,31 @@ async function run() {
       const result = await roommateCollection.find({ email }).toArray();
       res.send(result);
     })
+    //
+    app.get('/roommates/:id', async (req, res) => {
+     const id = req.params.id;
+     const query = { _id: new ObjectId(id) };
+    const result = await roommateCollection.findOne(query);
+    res.send(result);
+   });
+
     app.post('/roommates',async (req,res)=>{
       const newRoommateData = req.body
       const result = await roommateCollection.insertOne(newRoommateData)
       res.send(result)
+    })
+    //
+    app.patch('/roommates/:id', async (req,res)=>{
+      const updatedData = req.body
+      const {id} =req.params
+
+      const result = await roommateCollection.updateOne(
+      { _id: new ObjectId(id) },
+      { $set: updatedData },
+      { upsert: true }
+    );
+    res.send(result)
+
     })
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
