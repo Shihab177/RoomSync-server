@@ -50,9 +50,20 @@ async function run() {
    });
    //
     app.post('/roommates',async (req,res)=>{
-      const newRoommateData = req.body
+      const newRoommateData ={...req.body, likeCount: 0,}
       const result = await roommateCollection.insertOne(newRoommateData)
       res.send(result)
+    })
+    //like post
+    app.patch ('/roommates/:id/like', async (req,res)=>{
+      const id = req.params.id
+      const result = await roommateCollection.findOneAndUpdate( { _id: new ObjectId(id) },
+      { $inc: { likeCount: 1 } },  
+      { returnDocument: "after" } )
+      console.log(result)
+      res.send(result)
+      
+
     })
     //
     app.patch('/roommates/:id', async (req,res)=>{
