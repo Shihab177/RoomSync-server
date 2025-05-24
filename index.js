@@ -60,7 +60,7 @@ async function run() {
       const result = await roommateCollection.findOneAndUpdate( { _id: new ObjectId(id) },
       { $inc: { likeCount: 1 } },  
       { returnDocument: "after" } )
-      console.log(result)
+      
       res.send(result)
       
 
