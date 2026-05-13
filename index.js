@@ -104,18 +104,21 @@ async function run() {
         });
 
         const mailOptions = {
-          from: email,
+          from: process.env.EMAIL_USER,
+          replyTo: email,
           to: process.env.EMAIL_USER,
           subject: subject,
           text: `
 Name: ${name}
 Email: ${email}
-Message: ${message}
-      `,
+
+Message:
+${message}
+  `,
         };
 
         await transporter.sendMail(mailOptions);
-
+          
         res.status(200).send({ success: true, message: "Email sent!" });
       } catch (error) {
         res.status(500).send({ success: false, error: error.message });
